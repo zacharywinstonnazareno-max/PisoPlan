@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Allowance - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .weekly-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+.weekly-request-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.weekly-request-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.weekly-request-actions form {
+    margin: 0;
+}
+
+.weekly-accept-button,
+.weekly-skip-button {
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.weekly-accept-button {
+    background: #238b57;
+    color: white;
+}
+
+.weekly-skip-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.weekly-accept-button:hover {
+    background: #196d43;
+}
+
+.weekly-skip-button:hover {
+    background: #fecaca;
+}
+
+
+        .weekly-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .weekly-card h1,
+        .weekly-card h2 {
+            color: #183b2b;
+            margin-top: 0;
+        }
+
+        .weekly-description {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .weekly-form-group {
+            margin-bottom: 20px;
+        }
+
+        .weekly-form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .weekly-form-group input,
+        .weekly-form-group select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .weekly-save-button {
+            width: 100%;
+            padding: 14px;
+            background: #238b57;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .weekly-save-button:hover {
+            background: #196d43;
+        }
+
+        .weekly-info {
+            padding: 15px;
+            background: #eef8f1;
+            color: #276442;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        .weekly-request {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        .weekly-request h3 {
+            margin: 0 0 6px;
+            color: #244b36;
+            font-size: 16px;
+        }
+
+        .weekly-request p {
+            margin: 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .weekly-request-amount {
+            font-size: 18px;
+            font-weight: 700;
+            color: #238b57;
+            white-space: nowrap;
+        }
+
+        .weekly-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3d6;
+            color: #a66b00;
+        }
+
+        .status-accepted {
+            background: #e3f7e9;
+            color: #238b57;
+        }
+
+        .status-skipped {
+            background: #f0f0f0;
+            color: #777;
+        }
+
+        .weekly-empty {
+            text-align: center;
+            padding: 30px 15px;
+            color: #888;
+        }
+
+        .weekly-back {
+            display: block;
+            text-align: center;
+            color: #238b57;
+            text-decoration: none;
+            margin: 20px 0;
+        }
+
+        .weekly-message {
+            color: #d33;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .weekly-container {
+                padding: 12px;
+                margin: 20px auto;
+            }
+
+            .weekly-card {
+                padding: 20px;
+            }
+
+            .weekly-request {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="form-page">
+
+<div class="weekly-container">
+
+    <div class="weekly-card">
+        <h1>Weekly Allowance</h1>
+        <p class="weekly-description">
+            Manage your recurring weekly allowance.
+        </p>
+
+        <div class="weekly-info">
+            PisoPlan will create a weekly allowance request on your selected day.
+            You decide whether to accept or skip each request.
+            Unused balance will carry over.
+        </div>
+
+        <p class="weekly-message"
+           th:if="${message}"
+           th:text="${message}"></p>
+
+        <form method="POST" action="/weekly-allowance/save">
+
+            <div class="weekly-form-group">
+                <label>Weekly Allowance Amount</label>
+                <input
+                    type="number"
+                    name="weekly_amount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter weekly amount"
+                    th:value="${settings != null ? settings.weekly_amount : ''}"
+                    required>
+            </div>
+
+            <div class="weekly-form-group">
+                <label>Allowance Day</label>
+                <select name="allowance_day" required>
+                    <option value="">Choose a day</option>
+                    <option value="1" th:selected="${settings != null and settings.allowance_day == 1}">Monday</option>
+                    <option value="2" th:selected="${settings != null and settings.allowance_day == 2}">Tuesday</option>
+                    <option value="3" th:selected="${settings != null and settings.allowance_day == 3}">Wednesday</option>
+                    <option value="4" th:selected="${settings != null and settings.allowance_day == 4}">Thursday</option>
+                    <option value="5" th:selected="${settings != null and settings.allowance_day == 5}">Friday</option>
+                    <option value="6" th:selected="${settings != null and settings.allowance_day == 6}">Saturday</option>
+                    <option value="7" th:selected="${settings != null and settings.allowance_day == 7}">Sunday</option>
+                </select>
+            </div>
+
+            <button type="submit" class="weekly-save-button">
+                Save Weekly Allowance
+            </button>
+
+        </form>
+    </div>
+
+    <div class="weekly-card">
+        <h2>Allowance Requests</h2>
+        <p class="weekly-description">
+            View your weekly allowance records and their current status.
+        </p>
+
+        <div th:if="${#lists.isEmpty(requests)}" class="weekly-empty">
+            <h3>No allowance requests yet</h3>
+            <p>Your weekly requests will appear here when they become due.</p>
+        </div>
+
+        <div th:each="request : ${requests}" class="weekly-request">
+
+            <div>
+                <h3 th:text="${request.scheduled_date}">
+                    Scheduled Date
+                </h3>
+
+                <p>Weekly allowance request</p>
+
+                <span class="weekly-status status-pending"
+                      th:if="${request.status == 'PENDING'}">
+                    Pending
+                </span>
+
+                <span class="weekly-status status-accepted"
+                      th:if="${request.status == 'ACCEPTED'}">
+                    Accepted
+                </span>
+
+                <span class="weekly-status status-skipped"
+                      th:if="${request.status == 'SKIPPED'}">
+                    Skipped
+                </span>
+            </div>
+
+            
+<div class="weekly-request-details">
+
+    <div class="weekly-request-amount"
+         th:text="'₱' + ${#numbers.formatDecimal(request.amount, 1, 2)}">
+        ₱0.00
+    </div>
+
+    <div th:if="${request.status == 'PENDING'}"
+         class="weekly-request-actions">
+
+        <form method="POST"
+              th:action="@{/weekly-allowance/{id}/accept(id=${request.id})}">
+            <button type="submit" class="weekly-accept-button">
+                Yes, Add
+            </button>
+        </form>
+
+        <form method="POST"
+              th:action="@{/weekly-allowance/{id}/skip(id=${request.id})}">
+            <button type="submit" class="weekly-skip-button">
+                No, Skip
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+
+        </div>
+    </div>
+
+    <a href="/dashboard" class="weekly-back">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

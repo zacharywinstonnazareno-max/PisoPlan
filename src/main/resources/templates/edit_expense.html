@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Expense - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="form-page">
+
+    <div class="form-card">
+        <h1>Edit Expense</h1>
+        <p>Update your expense details.</p>
+
+        <form method="POST" th:action="@{/expenses/edit/{id}(id=${expense.id})}">
+
+            <div class="form-group">
+                <label>Expense Name</label>
+                <input type="text" name="expense_name"
+                       th:value="${expense.expense_name}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" name="amount"
+                       th:value="${expense.amount}" min="0.01" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category" required>
+                    <option value="Food" th:selected="${expense.category == 'Food'}">Food</option>
+                    <option value="Transportation" th:selected="${expense.category == 'Transportation'}">Transportation</option>
+                    <option value="School" th:selected="${expense.category == 'School'}">School</option>
+                    <option value="Personal" th:selected="${expense.category == 'Personal'}">Personal</option>
+                    <option value="Bills" th:selected="${expense.category == 'Bills'}">Bills</option>
+                    <option value="Entertainment" th:selected="${expense.category == 'Entertainment'}">Entertainment</option>
+                    <option value="Others" th:selected="${expense.category == 'Others'}">Others</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Expense Date</label>
+                <input type="date" name="expense_date"
+                       th:value="${expense.expense_date}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select name="payment_method" required>
+                    <option value="Cash" th:selected="${expense.payment_method == 'Cash'}">Cash</option>
+                    <option value="GCash" th:selected="${expense.payment_method == 'GCash'}">GCash</option>
+                    <option value="Maya" th:selected="${expense.payment_method == 'Maya'}">Maya</option>
+                    <option value="Other" th:selected="${expense.payment_method == 'Other'}">Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="form-button">Save Changes</button>
+        </form>
+
+        <a href="/expenses" class="form-back">Cancel</a>
+    </div>
+
+</body>
+</html>

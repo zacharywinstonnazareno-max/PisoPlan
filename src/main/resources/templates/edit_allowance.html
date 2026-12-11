@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Allowance - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="form-page">
+
+    <div class="form-card">
+        <h1>Edit Allowance</h1>
+        <p>Update your allowance details.</p>
+
+        <form method="POST" th:action="@{/allowance/edit/{id}(id=${allowance.id})}">
+
+            <div class="form-group">
+                <label>Amount</label>
+                <input type="number" name="amount"
+                       th:value="${allowance.amount}"
+                       min="0.01" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label>Allowance Type</label>
+                <select name="allowance_type" required>
+                    <option value="Weekly" th:selected="${allowance.allowance_type == 'Weekly'}">Weekly</option>
+                    <option value="Monthly" th:selected="${allowance.allowance_type == 'Monthly'}">Monthly</option>
+                    <option value="Other" th:selected="${allowance.allowance_type == 'Other'}">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Date Received</label>
+                <input type="date" name="date_received"
+                       th:value="${allowance.date_received}" required>
+            </div>
+
+            <button type="submit" class="form-button">Save Changes</button>
+        </form>
+
+        <a href="/allowances" class="form-back">Cancel</a>
+    </div>
+
+</body>
+</html>
+```

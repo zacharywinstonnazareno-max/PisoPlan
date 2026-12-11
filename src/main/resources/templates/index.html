@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="auth-page">
+
+    <div class="auth-container">
+        <div class="auth-brand">
+            <h1>PisoPlan</h1>
+            <p>Your Money, Your Plan.</p>
+        </div>
+
+        <div class="auth-card">
+            <h2>Welcome Back!</h2>
+            <p class="auth-description">Sign in to manage your money.</p>
+
+            <p class="error-message" th:if="${message}" th:text="${message}"></p>
+
+            <form method="POST" action="/login">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+
+                <button type="submit">Sign In</button>
+            </form>
+
+            <p class="auth-footer">Don't have an account? <a href="/register">Create Account</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

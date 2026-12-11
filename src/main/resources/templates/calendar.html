@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+
+
+.calendar-card,
+.calendar-details {
+    box-shadow: 0 5px 20px rgba(30, 70, 40, 0.05);
+    transition: box-shadow 0.2s ease;
+}
+
+.calendar-card:hover,
+.calendar-details:hover {
+    box-shadow: 0 8px 25px rgba(30, 70, 40, 0.08);
+}
+
+.calendar-navigation h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #234b31;
+    letter-spacing: 0.5px;
+}
+
+.calendar-navigation a {
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.calendar-navigation a:hover {
+    background: #eaf5ed;
+}
+
+.calendar-day {
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.calendar-day:not(.empty):hover {
+    border-color: #b8dcc2;
+    transform: translateY(-2px);
+}
+
+.calendar-day.selected {
+    background: #176b3a;
+    color: white;
+    box-shadow: 0 4px 10px rgba(23, 107, 58, 0.2);
+}
+
+.calendar-summary {
+    border: 1px solid #d5eadb;
+    box-shadow: 0 4px 12px rgba(30, 70, 40, 0.04);
+    padding: 24px;
+}
+
+.calendar-summary p {
+    color: #54725c;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.calendar-summary h2 {
+    color: #176b3a;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.calendar-details h2 {
+    color: #234b31;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.calendar-expense {
+    padding: 18px 12px;
+    border-radius: 9px;
+    transition: background 0.2s ease;
+}
+
+.calendar-expense:hover {
+    background: #f4f9f5;
+}
+
+.calendar-expense strong {
+    color: #234b31;
+}
+
+.calendar-expense p {
+    color: #718174;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.calendar-expense small {
+    color: #8a978d;
+}
+
+.calendar-legend {
+    padding-top: 12px;
+    border-top: 1px solid #edf0ed;
+}
+
+@media (max-width: 600px) {
+    .calendar-navigation h2 {
+        font-size: 17px;
+    }
+
+    .calendar-summary h2 {
+        font-size: 25px;
+    }
+}
+
+        .calendar-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .calendar-card, .calendar-details {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #e0e9e0;
+        }
+
+        .calendar-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .calendar-navigation a {
+            text-decoration: none;
+            color: #176b3a;
+            font-weight: bold;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-day-name, .calendar-day {
+            text-align: center;
+            padding: 12px 4px;
+        }
+
+        .calendar-day-name {
+            color: #718174;
+            font-weight: bold;
+        }
+
+        .calendar-day {
+            text-decoration: none;
+            color: #263b2d;
+            border-radius: 10px;
+            min-height: 55px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .calendar-day:hover {
+            background: #eaf5ed;
+        }
+
+        .calendar-day.selected {
+            background: #176b3a;
+            color: white;
+        }
+
+        .calendar-day.empty {
+            pointer-events: none;
+        }
+
+        .calendar-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .calendar-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .budget-dot {
+            background: #dc4545;
+        }
+
+        .expense-dot {
+            background: #269653;
+        }
+
+        .calendar-summary {
+            background: #eaf5ed;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-expense {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf0ed;
+        }
+
+        .calendar-expense:last-child {
+            border-bottom: none;
+        }
+
+        .calendar-legend {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #718174;
+        }
+
+        .calendar-legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (max-width: 850px) {
+            .calendar-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .calendar-card, .calendar-details {
+                padding: 15px;
+            }
+
+            .calendar-grid {
+                gap: 3px;
+            }
+
+            .calendar-day {
+                min-height: 45px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>PisoPlan</h2>
+            <p>Your Money, Your Plan.</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/accounts">Accounts</a>
+            <a href="/calendar" class="active">Calendar</a>
+            <a href="/budget">Budget</a>
+            <a href="/allowances">Allowance History</a>
+        </nav>
+
+        <a href="/logout" class="logout-link">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Calendar</h1>
+                <p>Track your expenses and monthly budget.</p>
+            </div>
+            <a href="/dashboard">Back to Dashboard</a>
+        </header>
+
+        <div class="calendar-summary">
+            <p>Monthly Expenses</p>
+            <h2 th:text="'₱' + ${#numbers.formatDecimal(monthlyTotal, 1, 2)}">₱0.00</h2>
+        </div>
+
+        <div class="calendar-layout">
+
+            <section class="calendar-card">
+
+                <div class="calendar-navigation">
+                    <a th:href="@{/calendar(month=${previousMonth})}">❮ Previous</a>
+                    <h2>
+                        <span th:text="${monthName}">MONTH</span>
+                        <span th:text="${year}">2026</span>
+                    </h2>
+                    <a th:href="@{/calendar(month=${nextMonth})}">Next ❯</a>
+                </div>
+
+                <div class="calendar-grid">
+
+                    <div class="calendar-day-name">Sun</div>
+                    <div class="calendar-day-name">Mon</div>
+                    <div class="calendar-day-name">Tue</div>
+                    <div class="calendar-day-name">Wed</div>
+                    <div class="calendar-day-name">Thu</div>
+                    <div class="calendar-day-name">Fri</div>
+                    <div class="calendar-day-name">Sat</div>
+
+                    <div class="calendar-day empty"
+                         th:each="blank : ${#numbers.sequence(1, T(java.time.YearMonth).parse(month).atDay(1).dayOfWeek.value % 7)}">
+                    </div>
+
+                    <a class="calendar-day"
+                       th:each="day : ${#numbers.sequence(1, T(java.time.YearMonth).parse(month).lengthOfMonth())}"
+                       th:href="@{/calendar(month=${month}, date=${month + '-' + (day < 10 ? '0' : '') + day})}"
+                       th:classappend="${selectedDate.dayOfMonth == day} ? 'selected' : ''">
+
+                        <span th:text="${day}">1</span>
+
+<div class="calendar-dots">
+    <i th:if="${hasBudget and day == 1}"
+       class="calendar-dot budget-dot"></i>
+
+    <i th:if="${expenseDays.contains(day)}"
+       class="calendar-dot expense-dot"></i>
+</div>
+
+                    </a>
+
+                </div>
+
+                <div class="calendar-legend">
+                    <span><i class="calendar-dot budget-dot"></i> Budget set</span>
+                    <span><i class="calendar-dot expense-dot"></i> Expense recorded</span>
+                </div>
+
+            </section>
+
+            <section class="calendar-details">
+
+                
+
+<section class="calendar-details">
+
+    <div class="calendar-subsection">
+        <h2>Monthly Budget</h2>
+
+        <div th:if="${#lists.isEmpty(monthlyBudgets)}" class="calendar-empty">
+            No budget set for this month.
+        </div>
+
+        <div class="calendar-budget-list">
+            <div th:each="budget : ${monthlyBudgets}" class="calendar-budget-item">
+                <div>
+                    <strong th:text="${budget.category}">Category</strong>
+                    <p>Monthly budget</p>
+                </div>
+
+                <strong class="budget-amount"
+                        th:text="'₱' + ${#numbers.formatDecimal(budget.budget_amount, 1, 2)}">
+                    ₱0.00
+                </strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="calendar-subsection daily-expenses-section">
+
+        <h2 th:text="${#temporals.format(selectedDate, 'MMMM d, yyyy')}">
+            Selected Date
+        </h2>
+
+        <div th:if="${#lists.isEmpty(expenses)}" class="calendar-empty">
+            No expenses recorded on this date.
+        </div>
+
+        <div class="calendar-expense-list">
+            <div th:each="expense : ${expenses}" class="calendar-expense">
+                <div>
+                    <strong th:text="${expense.expense_name}">Expense</strong>
+                    <p th:text="${expense.category}">Category</p>
+                    <small th:text="${expense.payment_method}">Payment</small>
+                </div>
+
+                <strong th:text="'-₱' + ${#numbers.formatDecimal(expense.amount, 1, 2)}">
+                    -₱0.00
+                </strong>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+        </div>
+
+    </main>
+
+</body>
+</html>

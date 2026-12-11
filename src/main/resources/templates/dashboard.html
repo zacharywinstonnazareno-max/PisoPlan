@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .dashboard-welcome {
+            margin-bottom: 30px;
+        }
+
+        .dashboard-welcome p {
+            color: #718174;
+            margin-top: 8px;
+        }
+
+        .dashboard-account-link {
+            background: #eaf5ed;
+            color: #176b3a;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dashboard-account-link:hover {
+            background: #d9eddf;
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .balance-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e8eee9;
+            box-shadow: 0 4px 16px rgba(30, 70, 40, 0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .balance-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(30, 70, 40, 0.08);
+        }
+
+        .balance-card p {
+            color: #718174;
+            font-size: 14px;
+            margin-bottom: 14px;
+        }
+
+        .balance-card h2 {
+            color: #234b31;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .balance-card small {
+            color: #89958b;
+            font-size: 12px;
+        }
+
+        .balance-card.remaining-card {
+            background: linear-gradient(135deg, #176b3a, #279653);
+            border: none;
+        }
+
+        .remaining-card p,
+        .remaining-card h2,
+        .remaining-card small {
+            color: white;
+        }
+
+        .dashboard-section,
+        .recent-section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 16px rgba(30, 70, 40, 0.05);
+        }
+
+        .dashboard-section h2,
+        .recent-section h2 {
+            color: #234b31;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .quick-actions a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 65px;
+            padding: 13px;
+            border-radius: 10px;
+            background: #f4f9f5;
+            border: 1px solid #e1eee4;
+            color: #176b3a;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .quick-actions a:hover {
+            background: #eaf5ed;
+            border-color: #b8dcc2;
+            transform: translateY(-2px);
+        }
+
+        .recent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px;
+            border: 1px solid #e8eee9;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .expense-item:hover {
+            background: #f8fbf8;
+        }
+
+        .expense-item h3 {
+            color: #234b31;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .expense-item p {
+            color: #718174;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .expense-item small {
+            color: #89958b;
+            font-size: 12px;
+        }
+
+        .expense-item strong {
+            color: #c0392b;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+
+        .recent-empty {
+            text-align: center;
+            padding: 30px 15px;
+            color: #89958b;
+            background: #f8fbf8;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .balance-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .quick-actions {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .balance-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-section,
+            .recent-section {
+                padding: 17px;
+            }
+
+            .dashboard-welcome {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .expense-item {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>PisoPlan</h2>
+            <p>Your Money, Your Plan.</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="active">Dashboard</a>
+            <a href="/accounts">Accounts</a>
+            <a href="/calendar">Calendar</a>
+            <a href="/budget">Budget</a>
+            <a href="/allowances">Allowance History</a>
+        </nav>
+
+        <a href="/logout" class="logout-link">Log Out</a>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header dashboard-welcome">
+            <div>
+                <h1>Welcome back, <span th:text="${fullName}">User</span>!</h1>
+                <p>Here's an overview of your money today.</p>
+            </div>
+            <a href="/accounts" class="dashboard-account-link">My Account</a>
+        </header>
+
+        <section class="balance-grid">
+
+            <div class="balance-card remaining-card">
+                <p>Remaining Balance</p>
+                <h2 th:text="'₱' + ${#numbers.formatDecimal(remainingBalance, 1, 2)}">₱0.00</h2>
+                <small>Your available money</small>
+            </div>
+
+            <div class="balance-card">
+                <p>Total Allowance</p>
+                <h2 th:text="'₱' + ${#numbers.formatDecimal(totalAllowance, 1, 2)}">₱0.00</h2>
+                <small>Your recorded money received</small>
+            </div>
+
+            <div class="balance-card">
+                <p>Total Expenses</p>
+                <h2 th:text="'₱' + ${#numbers.formatDecimal(totalExpenses, 1, 2)}">₱0.00</h2>
+                <small>Your recorded spending</small>
+            </div>
+
+        </section>
+
+        <section class="dashboard-section">
+            <h2>Quick Actions</h2>
+
+            <div class="quick-actions">
+                <a href="/allowance/add">+ Add Allowance</a>
+                <a href="/expenses/add">+ Add Expense</a>
+                <a href="/expenses">View Expense History</a>
+                <a href="/budget">Manage Budget</a>
+
+<a href="/weekly-allowance">Weekly Allowance</a>
+
+            </div>
+        </section>
+
+        <section class="recent-section">
+            <h2>Recent Expenses</h2>
+
+            <div class="recent-list">
+
+                <div class="expense-item" th:each="expense : ${recentExpenses}">
+                    <div>
+                        <h3 th:text="${expense.expense_name}">Expense Name</h3>
+                        <p th:text="${expense.category}">Category</p>
+                        <small th:text="${expense.expense_date}">Date</small>
+                    </div>
+
+                    <div>
+                        <strong th:text="'-₱' + ${#numbers.formatDecimal(expense.amount, 1, 2)}">-₱0.00</strong>
+                        <p th:text="${expense.payment_method}">Payment Method</p>
+                    </div>
+                </div>
+
+                <div class="recent-empty" th:if="${#lists.isEmpty(recentExpenses)}">
+                    No expenses recorded yet.
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

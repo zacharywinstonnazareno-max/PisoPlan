@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <style>
+        .expense-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .expense-card {
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .expense-header {
+            margin-bottom: 30px;
+        }
+
+        .expense-header h1 {
+            color: #183b2b;
+            font-size: 30px;
+            margin: 0 0 10px;
+        }
+
+        .expense-header p {
+            color: #888;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .expense-info {
+            background: #eef8f1;
+            color: #276442;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 28px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .expense-form-group {
+            margin-bottom: 22px;
+        }
+
+        .expense-form-group label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 9px;
+            font-size: 14px;
+        }
+
+        .expense-form-group input,
+        .expense-form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fff;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .expense-form-group input:focus,
+        .expense-form-group select:focus {
+            border-color: #238b57;
+        }
+
+        .expense-button {
+            width: 100%;
+            padding: 15px;
+            background: #238b57;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .expense-button:hover {
+            background: #196d43;
+        }
+
+        .expense-error {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .expense-back {
+            display: block;
+            text-align: center;
+            color: #238b57;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .expense-back:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .expense-container {
+                margin: 20px auto;
+                padding: 12px;
+            }
+
+            .expense-card {
+                padding: 23px;
+            }
+
+            .expense-header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body class="form-page">
+
+    <div class="expense-container">
+
+        <div class="expense-card">
+
+            <div class="expense-header">
+                <h1>Add Expense</h1>
+                <p>Record and monitor your daily spending.</p>
+            </div>
+
+            <div class="expense-info">
+                Keep track of your expenses to understand where
+                your allowance goes and manage your spending wisely.
+            </div>
+
+            <p class="expense-error"
+               th:if="${message}"
+               th:text="${message}"></p>
+
+            <form method="POST" action="/expenses/add">
+
+                <div class="expense-form-group">
+                    <label>Expense Name</label>
+                    <input
+                        type="text"
+                        name="expense_name"
+                        placeholder="Example: Lunch"
+                        required>
+                </div>
+
+                <div class="expense-form-group">
+                    <label>Amount (₱)</label>
+                    <input
+                        type="number"
+                        name="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required>
+                </div>
+
+                <div class="expense-form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="School">School</option>
+                        <option value="Personal">Personal</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Others">Others</option>
+                    </select>
+                </div>
+
+                <div class="expense-form-group">
+                    <label>Expense Date</label>
+                    <input
+                        type="date"
+                        name="expense_date"
+                        required>
+                </div>
+
+                <div class="expense-form-group">
+                    <label>Payment Method</label>
+                    <select name="payment_method" required>
+                        <option value="">Select payment method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="GCash">GCash</option>
+                        <option value="Maya">Maya</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="expense-button">
+                    Save Expense
+                </button>
+
+            </form>
+
+            <a href="/dashboard" class="expense-back">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

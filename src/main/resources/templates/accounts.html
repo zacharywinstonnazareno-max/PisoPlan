@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - PisoPlan</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .account-page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .account-heading {
+            margin-bottom: 28px;
+        }
+
+        .account-heading p {
+            color: #718174;
+            margin-top: 8px;
+        }
+
+        .account-section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 16px rgba(30, 70, 40, 0.05);
+        }
+
+        .account-section h2 {
+            color: #234b31;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .profile-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 17px;
+            border: 1px solid #e8eee9;
+            border-radius: 10px;
+        }
+
+        .profile-item h3 {
+            color: #234b31;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .profile-item p {
+            color: #718174;
+            font-size: 14px;
+        }
+
+        .account-activity-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .activity-card {
+            padding: 24px;
+            border-radius: 12px;
+            background: #f4f9f5;
+            border: 1px solid #e1eee4;
+        }
+
+        .activity-card p {
+            color: #718174;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .activity-card h3 {
+            color: #176b3a;
+            font-size: 25px;
+        }
+
+        .activity-card.expense h3 {
+            color: #c0392b;
+        }
+
+        .account-settings-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .account-setting-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 19px;
+            border: 1px solid #e8eee9;
+            border-radius: 10px;
+        }
+
+        .account-setting-item h3 {
+            color: #234b31;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .account-setting-item p {
+            color: #89958b;
+            font-size: 12px;
+        }
+
+        .account-action {
+            display: inline-block;
+            background: #eaf5ed;
+            color: #176b3a;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: 0.2s;
+        }
+
+        .account-action:hover {
+            background: #d9eddf;
+        }
+
+        .account-footer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .account-logout,
+        .account-back {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .account-logout {
+            background: #fff0ef;
+            color: #c0392b;
+        }
+
+        .account-logout:hover {
+            background: #ffe0dd;
+        }
+
+        .account-back {
+            background: #eaf5ed;
+            color: #176b3a;
+        }
+
+        .account-back:hover {
+            background: #d9eddf;
+        }
+
+        @media (max-width: 650px) {
+            .account-section {
+                padding: 17px;
+            }
+
+            .account-activity-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .account-setting-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .account-footer {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-page">
+
+    <main class="dashboard-main account-page">
+
+        <header class="dashboard-header account-heading">
+            <div>
+                <h1>My Account</h1>
+                <p>Manage your personal information and account security.</p>
+            </div>
+        </header>
+
+        <section class="account-section">
+            <h2>Profile Information</h2>
+
+            <div class="profile-list">
+
+                <div class="profile-item">
+                    <div>
+                        <h3>Full Name</h3>
+                        <p th:text="${user.full_name}">Student Name</p>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <div>
+                        <h3>Email Address</h3>
+                        <p th:text="${user.email}">student@email.com</p>
+                    </div>
+                </div>
+
+                <div class="profile-item">
+                    <div>
+                        <h3>Account Created</h3>
+                        <p th:text="${user.created_at}">Account Date</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="account-section">
+            <h2>Account Activity</h2>
+
+            <div class="account-activity-grid">
+
+                <div class="activity-card">
+                    <p>Total Allowances</p>
+                    <h3 th:text="'₱' + ${#numbers.formatDecimal(totalAllowances, 1, 2)}">
+                        ₱0.00
+                    </h3>
+                </div>
+
+                <div class="activity-card expense">
+                    <p>Total Expenses</p>
+                    <h3 th:text="'₱' + ${#numbers.formatDecimal(totalExpenses, 1, 2)}">
+                        ₱0.00
+                    </h3>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="account-section">
+            <h2>Account Settings</h2>
+
+            <div class="account-settings-list">
+
+                <div class="account-setting-item">
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Update your name and email address.</p>
+                    </div>
+                    <a href="/account/edit" class="account-action">
+                        Edit Profile
+                    </a>
+                </div>
+
+                <div class="account-setting-item">
+                    <div>
+                        <h3>Password and Security</h3>
+                        <p>Change your account password.</p>
+                    </div>
+                    <a href="/account/password" class="account-action">
+                        Change Password
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="account-footer">
+            <a href="/logout" class="account-logout">Log Out</a>
+            <a href="/dashboard" class="account-back">← Back to Dashboard</a>
+        </div>
+
+    </main>
+
+</body>
+</html>
